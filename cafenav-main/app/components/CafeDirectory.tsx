@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import CafeMap from './CafeMap';
 import EmptyState from './EmptyState';
 import { cafeCoordinates } from '@/app/lib/coordinates';
@@ -67,7 +66,7 @@ export default function CafeDirectory({ initialCafes }: CafeDirectoryProps) {
   const filteredAndSortedCafes = useMemo(() => {
     // 1. Filter
     let result = initialCafes.filter(cafe => {
-      const matchesSearch = cafe.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      const matchesSearch = cafe.name?.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             cafe.location?.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesPrice = priceFilter ? cafe.price_level === priceFilter : true;
       const matchesVibe = vibeFilter ? cafe.vibe === vibeFilter : true;
@@ -159,15 +158,17 @@ export default function CafeDirectory({ initialCafes }: CafeDirectoryProps) {
         {filteredAndSortedCafes.map((cafe) => (
           <div key={cafe.id} className="group relative flex flex-col bg-zinc-900/30 backdrop-blur-md rounded-[24px] overflow-hidden border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/80 transition-all duration-500">
             <div className="relative w-full aspect-[4/3] bg-zinc-950 overflow-hidden">
-              <Image 
-                src={getCafeImageUrl(cafe)} 
+              <img 
+                src={getCafeImageUrl(cafe) || "/250-general-lim-street.jpg"} 
                 alt={cafe.name || 'Cafe'} 
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/250-general-lim-street.jpg";
+                }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-90 pointer-events-none" />
               
-              <div className="absolute top-5 left-5 flex gap-2 flex-wrap max-w-[80%]">
+              <div className="absolute top-5 left-5 flex gap-2 flex-wrap max-w-[80%] z-10">
                 <span className="bg-zinc-950/60 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-medium tracking-wide text-zinc-300 border border-white/5 truncate">
                   {formatCafeLocation(cafe.location)}
                 </span>

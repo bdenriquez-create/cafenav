@@ -1,5 +1,5 @@
 export const defaultCafeImages: Record<string, string> = {
-  '250 Cafe': '/images/250cafe-real.jpg',
+  '250 Cafe': '/images/250-general-lim-street.jpg',
   'Grind. Coffee': '/images/grind-real.jpg',
   'Usual Coffee': '/images/usual-real.jpg',
   "Bo's Coffee": '/images/bos-real.jpg',
@@ -9,14 +9,14 @@ export const defaultCafeImages: Record<string, string> = {
 };
 
 export function getCafeImageUrl(cafe?: { name?: string | null; image_url?: string | null } | null): string {
-  if (!cafe) return '/images/250cafe-real.jpg';
+  if (!cafe) return '/images/250-general-lim-street.jpg';
 
   // Check if cafe name matches known defaults first if image_url is missing or invalid
   const name = cafe.name || '';
   if (name.includes('250')) {
     // If it's 250 Cafe and image_url is invalid or default placeholder, use the dedicated 250 Cafe image
-    if (!cafe.image_url || cafe.image_url === '/images/brewco.jpg' || cafe.image_url === '/images/home-bg.jpg' || cafe.image_url.trim() === '' || cafe.image_url.match(/^[0-9.,\s-]+$/)) {
-      return '/images/250cafe-real.jpg';
+    if (!cafe.image_url || cafe.image_url === '/images/250-general-lim-street.jpg' || cafe.image_url === '/images/home-bg.jpg' || cafe.image_url.trim() === '' || cafe.image_url.match(/^[0-9.,\s-]+$/)) {
+      return '/images/250-general-lim-street.jpg';
     }
   }
 
